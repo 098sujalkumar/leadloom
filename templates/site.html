@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+{% block title %}Northline Realty · Austin & Toronto{% endblock %}
+{% block body_class %}site{% endblock %}
+{% block content %}
+<header class="nav">
+  <div class="brand">
+    <span class="mark">N</span>
+    <div>
+      <strong>Northline Realty</strong>
+      <small>Private client brokerage · Austin · Toronto</small>
+    </div>
+  </div>
+  <nav>
+    <a href="#listings">Listings</a>
+    <a href="#inquire">Work with us</a>
+    <a class="ghost" href="/ops">Agent login</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <p class="eyebrow">Select inventory · Off-market first</p>
+  <h1>Buy with a team that answers in minutes, not days.</h1>
+  <p class="lede">Northline represents relocating executives and private buyers across Austin and the GTA. Tell us what you need. We qualify, shortlist, and book a consult automatically.</p>
+  <a class="btn" href="#inquire">Request a private consult</a>
+</section>
+
+<section id="listings" class="listings">
+  <h2>Featured</h2>
+  <div class="cards">
+    <article>
+      <div class="photo p1"></div>
+      <h3>East Cesar Chavez</h3>
+      <p>Austin, TX · 3 bed · $965,000</p>
+    </article>
+    <article>
+      <div class="photo p2"></div>
+      <h3>Yorkville Residence</h3>
+      <p>Toronto, ON · 2 bed · $1,285,000</p>
+    </article>
+    <article>
+      <div class="photo p3"></div>
+      <h3>Clarksville Cottage</h3>
+      <p>Austin, TX · 4 bed · $1,150,000</p>
+    </article>
+  </div>
+</section>
+
+<section id="inquire" class="inquire">
+  <div>
+    <p class="eyebrow">Buyer intake</p>
+    <h2>Get on Sarah’s calendar.</h2>
+    <p>This form posts to the same webhook Northline uses for Zillow and realtor.ca leads.</p>
+  </div>
+  <form method="post" action="/inquire">
+    <div class="row">
+      <label>First name <input name="first_name" required placeholder="Ava" /></label>
+      <label>Last name <input name="last_name" placeholder="Nguyen" /></label>
+    </div>
+    <div class="row">
+      <label>Email <input type="email" name="email" required placeholder="you@company.com" /></label>
+      <label>Phone <input name="phone" placeholder="+1 512 555 0100" /></label>
+    </div>
+    <div class="row">
+      <label>City <input name="city" required placeholder="Austin" /></label>
+      <label>State / province <input name="region" required placeholder="TX" /></label>
+    </div>
+    <div class="row">
+      <label>Country
+        <select name="country">
+          <option value="US">United States</option>
+          <option value="CA">Canada</option>
+        </select>
+      </label>
+      <label>Budget (max)
+        <input type="number" name="budget_max" value="900000" />
+      </label>
+    </div>
+    <div class="row">
+      <label>Timeline
+        <select name="timeline">
+          <option>immediate</option>
+          <option>1-3 months</option>
+          <option selected>3-6 months</option>
+          <option>6+ months</option>
+        </select>
+      </label>
+      <label>Looking for
+        <select name="property_interest">
+          <option>house</option>
+          <option>condo</option>
+          <option>investment</option>
+        </select>
+      </label>
+    </div>
+    <label class="check"><input type="checkbox" name="preapproved" /> I am pre-approved / cash</label>
+    <label>What should we know?
+      <textarea name="message" rows="4" placeholder="Timeline, neighbourhoods, must-haves…"></textarea>
+    </label>
+    <button class="btn" type="submit">Send to Northline</button>
+  </form>
+</section>
+
+<footer>
+  <span>Northline Realty Group · Demo environment powered by Leadloom</span>
+  <a href="/ops">Open command center</a>
+</footer>
+{% endblock %}

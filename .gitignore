@@ -1,0 +1,26 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+*.db
+.DS_Store
+.pytest_cache/
+
+# Added for safe GitHub publishing
+.env.local
+.env.*.local
+!.env.example
+env/
+node_modules/
+.next/
+dist/
+build/
+*.sqlite
+*.sqlite3
+*.log
+*.pem
+*.key
+.idea/
+.vscode/
+*.egg-info/

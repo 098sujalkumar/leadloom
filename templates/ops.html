@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+{% block title %}Northline Command Center{% endblock %}
+{% block body_class %}ops{% endblock %}
+{% block content %}
+<aside class="rail">
+  <div class="brand tight">
+    <span class="mark">N</span>
+    <div>
+      <strong>Northline</strong>
+      <small>Command Center</small>
+    </div>
+  </div>
+  <p class="powered">Leadloom automation</p>
+  <a class="rail-link active" href="/ops">Pipeline</a>
+  <a class="rail-link" href="/">Public site</a>
+  <form method="post" action="/demo/fire">
+    <button type="submit">Fire Zillow demo lead</button>
+  </form>
+</aside>
+<main class="ops-main">
+  <header class="ops-head">
+    <div>
+      <p class="eyebrow">Sarah Chen · Austin / Toronto desk</p>
+      <h1>Lead operations</h1>
+    </div>
+    <div class="kpis">
+      <div><span>{{ stats.leads }}</span> leads</div>
+      <div><span>{{ stats.hot }}</span> hot</div>
+      <div><span>{{ stats.cold }}</span> nurture</div>
+      <div><span>{{ stats.booked }}</span> booked</div>
+    </div>
+  </header>
+
+  <section class="flow">
+    <div>Website lead</div>
+    <span>→</span>
+    <div>Webhook</div>
+    <span>→</span>
+    <div>AI score</div>
+    <span>→</span>
+    <div class="hot">Hot · CRM · Email · Calendar</div>
+    <span>→</span>
+    <div class="cold">Cold · Nurture · Follow-up</div>
+  </section>
+
+  <div class="split">
+    <section>
+      <h2>Inbox</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Lead</th>
+            <th>Market</th>
+            <th>Score</th>
+            <th>Route</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for lead in leads %}
+          <tr onclick="location.href='/ops/leads/{{ lead.id }}'">
+            <td>
+              <strong>{{ lead.first_name }} {{ lead.last_name }}</strong>
+              <small>{{ lead.source }} · {{ lead.email }}</small>
+            </td>
+            <td>{{ lead.city }}, {{ lead.region }}</td>
+            <td><em class="score">{{ lead.score }}</em></td>
+            <td><span class="pill {{ lead.temperature }}">{{ lead.temperature }}</span></td>
+            <td>{{ lead.status.replace('_', ' ') }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </section>
+    <section>
+      <h2>Calendar</h2>
+      <ul class="feed">
+        {% for appt in appointments %}
+        <li>
+          <strong>{{ appt.title }}</strong>
+          <small>{{ appt.starts_at.strftime('%b %d · %H:%M') }} UTC · {{ appt.status }}</small>
+        </li>
+        {% else %}
+        <li>No holds yet.</li>
+        {% endfor %}
+      </ul>
+      <h2>Outbound email</h2>
+      <ul class="feed">
+        {% for mail in emails %}
+        <li>
+          <strong>{{ mail.subject }}</strong>
+          <small>{{ mail.to_address }} · {{ mail.sequence }}</small>
+        </li>
+        {% endfor %}
+      </ul>
+    </section>
+  </div>
+</main>
+{% endblock %}

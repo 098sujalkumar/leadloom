@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% block title %}{{ lead.first_name }} {{ lead.last_name }} · Northline{% endblock %}
+{% block body_class %}ops{% endblock %}
+{% block content %}
+<aside class="rail">
+  <div class="brand tight">
+    <span class="mark">N</span>
+    <div>
+      <strong>Northline</strong>
+      <small>Command Center</small>
+    </div>
+  </div>
+  <a class="rail-link" href="/ops">← All leads</a>
+</aside>
+<main class="ops-main">
+  <header class="ops-head">
+    <div>
+      <p class="eyebrow">{{ lead.source }} inbound · assigned {{ lead.assigned_agent }}</p>
+      <h1>{{ lead.first_name }} {{ lead.last_name }}</h1>
+      <p>{{ lead.email }} {% if lead.phone %}· {{ lead.phone }}{% endif %}</p>
+    </div>
+    <div class="kpis">
+      <div><span>{{ lead.score }}</span> AI score</div>
+      <div><span class="pill {{ lead.temperature }}">{{ lead.temperature }}</span></div>
+    </div>
+  </header>
+
+  <ol class="pipeline {{ lead.temperature }}">
+    <li class="on">Lead</li>
+    <li class="on">Webhook</li>
+    <li class="on">AI score</li>
+    {% if lead.temperature == 'hot' %}
+    <li class="on">CRM</li>
+    <li class="on">Email</li>
+    <li class="{% if lead.status == 'appointment_booked' %}on{% endif %}">Calendar</li>
+    <li class="{% if lead.status == 'appointment_booked' %}on{% endif %}">Appointment</li>
+    {% else %}
+    <li class="on cold">Nurture</li>
+    <li class="on cold">Follow-up</li>
+    {% endif %}
+  </ol>
+
+  <div class="split">
+    <section>
+      <h2>AI analysis</h2>
+      <p class="summary">{{ lead.ai_summary }}</p>
+      <ul class="reasons">
+        {% for reason in reasons %}
+        <li>{{ reason }}</li>
+        {% endfor %}
+      </ul>
+      <dl class="facts">
+        <div><dt>Market</dt><dd>{{ lead.city }}, {{ lead.region }} {{ lead.country }}</dd></div>
+        <div><dt>Budget</dt><dd>${{ '{:,}'.format(lead.budget_max) }}</dd></div>
+        <div><dt>Timeline</dt><dd>{{ lead.timeline }}</dd></div>
+        <div><dt>Pre-approved</dt><dd>{{ 'Yes' if lead.preapproved else 'No' }}</dd></div>
+        <div><dt>Interest</dt><dd>{{ lead.property_interest }}</dd></div>
+      </dl>
+      <h3>Buyer note</h3>
+      <p class="note">{{ lead.message or '—' }}</p>
+    </section>
+    <section>
+      <h2>System timeline</h2>
+      <ol class="timeline">
+        {% for item in activities %}
+        <li>
+          <span class="kind">{{ item.channel }}</span>
+          <strong>{{ item.title }}</strong>
+          <p>{{ item.detail }}</p>
+        </li>
+        {% endfor %}
+      </ol>
+      {% if lead_emails %}
+      <h2>Emails sent</h2>
+      {% for mail in lead_emails %}
+      <article class="letter">
+        <p><strong>{{ mail.subject }}</strong></p>
+        <pre>{{ mail.body }}</pre>
+      </article>
+      {% endfor %}
+      {% endif %}
+    </section>
+  </div>
+</main>
+{% endblock %}

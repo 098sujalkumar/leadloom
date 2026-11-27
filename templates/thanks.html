@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}You’re on Sarah’s desk{% endblock %}
+{% block body_class %}site{% endblock %}
+{% block content %}
+<header class="nav">
+  <div class="brand">
+    <span class="mark">N</span>
+    <div>
+      <strong>Northline Realty</strong>
+      <small>Intake received</small>
+    </div>
+  </div>
+  <nav><a class="ghost" href="/ops">Agent login</a></nav>
+</header>
+<section class="hero thanks">
+  <p class="eyebrow">Confirmation</p>
+  <h1>We have it. Scoring started.</h1>
+  <p class="lede">If this is a live buyer, Sarah’s intro email and calendar holds fire in the next few seconds. Curious shoppers go into nurture instead of clogging the CRM.</p>
+  {% if lead_id %}
+  <a class="btn" href="/ops/leads/{{ lead_id }}">See what the system did</a>
+  {% endif %}
+</section>
+{% endblock %}
